@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- Generated 26 April 2011 11:37:37 AM by Hibernate Tools 3.4.0.CR1 -->
+<hibernate-mapping>
+    <class name="com.mycompany.service.model.Manager" table="manager" >
+        <id name="id" type="java.lang.Integer">
+            <column name="ID" />
+            <generator class="native" />
+        </id>
+
+        <property name="name" type="string">
+            <column name="NAME"  />
+        </property>
+
+        <many-to-one name="department" class="com.mycompany.service.model.Department" fetch="select">
+            <column name="DEPT_ID" not-null="true" />
+        </many-to-one>
+
+
+
+
+    </class>
+</hibernate-mapping>
